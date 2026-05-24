@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-rajdhani: "Rajdhani", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Sports Dashboard CSS Enhancements */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.25;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.05);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.15);
+  }
+}
+
+@keyframes shakeGauge {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-1deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  60% { transform: translate(-2px, -1px) rotate(-0.5deg); }
+  80% { transform: translate(2px, 1px) rotate(1deg); }
+}
+
+@keyframes flashDangerRed {
+  0% { background-color: rgba(239, 68, 68, 0.7); opacity: 1; }
+  100% { background-color: rgba(239, 68, 68, 0); opacity: 0; pointer-events: none; }
+}
+
+@keyframes slideDownBanner {
+  0% { transform: translateY(-100%); }
+  15% { transform: translateY(0); }
+  85% { transform: translateY(0); }
+  100% { transform: translateY(-120%); }
+}
+
+@keyframes textFloatUp {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+html, body {
+  background-color: #04060a; /* 60% Dominant Pit-Obsidian Coal Background for eye strain reduction */
+  color: #f1f3f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility - 30% Secondary color container surfaces */
+.glass-panel {
+  background: rgba(12, 15, 23, 0.85); /* Consistent petroleum carbon secondary panel tone */
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-active {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* Red card splash layer */
+.red-card-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  mix-blend-mode: color-burn;
+  pointer-events: none;
+  animation: flashDangerRed 1.2s forwards ease-out;
+}
+
+/* Slide in events banners */
+.event-alert-banner {
+  animation: slideDownBanner 4s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom scrollbars for stream feed */
+.comment-scroller::-webkit-scrollbar {
+  width: 5px;
+}
+.comment-scroller::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.comment-scroller::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+.comment-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Shake modifier for high fan pressure */
+.panic-shake {
+  animation: shakeGauge 0.25s infinite linear;
+}
+
+/* Digit styles */
+.sports-digits {
+  font-family: var(--font-rajdhani);
+}
+
+/* Infinite Marquee text ticker helper */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
